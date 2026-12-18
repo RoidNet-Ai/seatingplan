@@ -1050,8 +1050,14 @@ class _RoomGrid extends StatelessWidget {
       return false;
     }
 
+    // A warning is one thing to fix: a student in the wrong row, or one
+    // keep-apart pair sitting together (not the two students in it).
     final frontCount = students.where(frontViolation).length;
-    final pairCount = students.where(pairViolation).length;
+    final pairTags = <String>{};
+    for (final r in students) {
+      if (pairViolation(r)) pairTags.add(_text(r, 'pair'));
+    }
+    final pairCount = pairTags.length;
     final warnings = frontCount + pairCount;
 
     String label(String name) {

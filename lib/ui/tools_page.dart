@@ -106,16 +106,9 @@ class _ToolsPageState extends State<ToolsPage> {
                 ),
                 child: Row(
                   children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: p.primarySoft,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(Icons.calculate_outlined, color: p.primary),
-                    ),
-                    const SizedBox(width: 12),
+                    // No glyph tile: four calculators with one identical icon
+                    // reads as unfinished, and a different icon per tool would
+                    // be decoration. The title carries the job.
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -152,7 +152,11 @@ class HomePage extends StatelessWidget {
                               )
                             : Figure(
                                 value: '${records.length}',
-                                label: s.t('yourRecords'),
+                                // While the rows are the spec's examples, the
+                                // label must not claim they are the user's.
+                                label: c.examplesActive
+                                    ? s.t('exampleRecords')
+                                    : s.t('yourRecords'),
                                 size: 26,
                               ),
                       ),
@@ -242,7 +246,9 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                 ],
-                if (c.spec.tabs.any((t) => t.id == 'library')) ...[
+                // The card names the Library. If this app's own bar calls that
+                // surface something else, or has none, the card points nowhere.
+                if (c.spec.tabs.any((t) => t.id == 'library' && t.labelEn == 'Library')) ...[
                 const SizedBox(height: 20),
                 SectionCard(
                   title: s.t('homeProgress'),
