@@ -1,0 +1,537 @@
+{
+ "id": "seatingplan",
+ "package": "com.roidnet.seatingplan",
+ "nameEn": "Seating Plan: Classroom",
+ "nameAr": "خطة الجلوس: الفصل",
+ "shortNameEn": "Seating Plan",
+ "shortNameAr": "خطة الجلوس",
+ "taglineEn": "Drag desks, keep two students apart, see the warnings before you print",
+ "taglineAr": "اسحب المقاعد، فرّق بين طالبين، واعرف التحذيرات قبل الطباعة",
+ "descriptionEn": "Arrange a classroom seating plan: rows and desks you drag, rules that keep certain students apart or near the front, a sightline check against the board, and a printable seat-card export. Offline, no account, Arabic and English.",
+ "readmeEn": "Build the room once, then seat the class. The grid warns you when a keep-apart pair ends up side by side or a student who needs the front is put at the back, and exports the plan as CSV or PDF. No account, no server, no analytics.",
+ "signature": "roomgrid",
+ "motif": "grid",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 12,
+ "private": true,
+ "palette": {
+  "paper": "#F5F6F4",
+  "ink": "#171A18",
+  "primary": "#1F5F5B",
+  "accent": "#C2703D"
+ },
+ "record": {
+  "oneEn": "Student",
+  "oneAr": "طالب",
+  "manyEn": "Students",
+  "manyAr": "طلاب",
+  "titleField": "student",
+  "amountField": "",
+  "dateField": "added",
+  "groupField": "pair",
+  "doneField": ""
+ },
+ "fields": [
+  {
+   "id": "student",
+   "type": "text",
+   "labelEn": "Student",
+   "labelAr": "الطالب",
+   "required": true,
+   "hintEn": "Name or initials",
+   "hintAr": "الاسم أو الأحرف"
+  },
+  {
+   "id": "row",
+   "type": "number",
+   "labelEn": "Row",
+   "labelAr": "الصف",
+   "hintEn": "1 is the front",
+   "hintAr": "١ هو المقدمة"
+  },
+  {
+   "id": "seat",
+   "type": "number",
+   "labelEn": "Seat",
+   "labelAr": "المقعد",
+   "hintEn": "Left to right",
+   "hintAr": "من اليسار لليمين"
+  },
+  {
+   "id": "pair",
+   "type": "text",
+   "labelEn": "Keep apart from",
+   "labelAr": "يُفرَّق عن",
+   "hintEn": "Same word for a pair that must not sit together",
+   "hintAr": "الكلمة نفسها للطالبين اللذين يجب تفريقهما"
+  },
+  {
+   "id": "front",
+   "type": "bool",
+   "labelEn": "Needs the front",
+   "labelAr": "يحتاج المقدمة"
+  },
+  {
+   "id": "added",
+   "type": "date",
+   "labelEn": "Date added",
+   "labelAr": "تاريخ الإضافة"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Note",
+   "labelAr": "ملاحظة",
+   "hintEn": "What the plan must respect",
+   "hintAr": "ما يجب أن تحترمه الخطة"
+  }
+ ],
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Rooms",
+   "labelAr": "الغرف",
+   "icon": "grid"
+  },
+  {
+   "id": "records",
+   "labelEn": "Classes",
+   "labelAr": "الفصول",
+   "icon": "people"
+  },
+  {
+   "id": "library",
+   "labelEn": "Rules",
+   "labelAr": "القواعد",
+   "icon": "rules"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Export",
+   "labelAr": "التصدير",
+   "icon": "export"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ],
+ "tools": [
+  {
+   "id": "fit",
+   "titleEn": "Desks that fit",
+   "titleAr": "المقاعد التي تتسع",
+   "bodyEn": "Rows times desks per row, minus the aisle you keep clear.",
+   "bodyAr": "الصفوف مضروبة في المقاعد بكل صف، ناقص الممر الذي تتركه خالياً.",
+   "inputs": [
+    {
+     "id": "rows",
+     "labelEn": "Rows",
+     "labelAr": "الصفوف",
+     "type": "number"
+    },
+    {
+     "id": "perRow",
+     "labelEn": "Desks per row",
+     "labelAr": "مقاعد بالصف",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Desks",
+   "resultLabelAr": "مقعد",
+   "unit": "number",
+   "noteEn": "Leave one desk-width clear at each side for movement.",
+   "noteAr": "اترك عرض مقعد خالياً من كل جانب للحركة."
+  },
+  {
+   "id": "group",
+   "titleEn": "Group size",
+   "titleAr": "حجم المجموعة",
+   "bodyEn": "Students divided by the groups you want.",
+   "bodyAr": "الطلاب مقسومون على عدد المجموعات المطلوبة.",
+   "inputs": [
+    {
+     "id": "students",
+     "labelEn": "Students",
+     "labelAr": "الطلاب",
+     "type": "number"
+    },
+    {
+     "id": "groups",
+     "labelEn": "Groups",
+     "labelAr": "المجموعات",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Per group",
+   "resultLabelAr": "لكل مجموعة",
+   "unit": "number",
+   "noteEn": "Round up: a group of four and a half is five.",
+   "noteAr": "قرّب للأعلى: مجموعة من أربعة ونصف تعني خمسة."
+  },
+  {
+   "id": "frontSeats",
+   "titleEn": "Front-row seats needed",
+   "titleAr": "مقاعد المقدمة المطلوبة",
+   "bodyEn": "Students who need the front divided by the desks in the first two rows.",
+   "bodyAr": "الطلاب الذين يحتاجون المقدمة مقسومين على مقاعد الصفين الأولين.",
+   "inputs": [
+    {
+     "id": "needFront",
+     "labelEn": "Need the front",
+     "labelAr": "يحتاجون المقدمة",
+     "type": "number"
+    },
+    {
+     "id": "frontDesks",
+     "labelEn": "Desks in the first two rows",
+     "labelAr": "مقاعد الصفين الأولين",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Rows needed",
+   "resultLabelAr": "صفوف مطلوبة",
+   "unit": "number",
+   "noteEn": "Two rows are usually enough; a third is a room problem, not a seating problem.",
+   "noteAr": "الصفان يكفيان عادة؛ والثالث مشكلة غرفة لا مشكلة جلوس."
+  },
+  {
+   "id": "rotate",
+   "titleEn": "Days until the next rotation",
+   "titleAr": "أيام حتى التدوير التالي",
+   "bodyEn": "Days between the last change and the next one.",
+   "bodyAr": "الأيام بين آخر تغيير والتغيير التالي.",
+   "inputs": [
+    {
+     "id": "last",
+     "labelEn": "Last change (yyyy-mm-dd)",
+     "labelAr": "آخر تغيير (سنة-شهر-يوم)",
+     "type": "text"
+    },
+    {
+     "id": "next",
+     "labelEn": "Next change (yyyy-mm-dd)",
+     "labelAr": "التغيير التالي (سنة-شهر-يوم)",
+     "type": "text"
+    }
+   ],
+   "formula": "daysBetween",
+   "resultLabelEn": "Days",
+   "resultLabelAr": "أيام",
+   "unit": "days",
+   "noteEn": "Half a term in one arrangement is long enough to set habits.",
+   "noteAr": "نصف فصل على ترتيب واحد كافٍ لتثبيت العادات."
+  }
+ ],
+ "strings": {
+  "homeUpcoming": {
+   "en": "Today's plan",
+   "ar": "خطة اليوم"
+  },
+  "exampleBanner": {
+   "en": "Example students, not your class. Nothing here is saved until you add your own.",
+   "ar": "طلاب مثال، ليس فصلك. لا شيء يُحفظ حتى تضيف طلابك."
+  },
+  "exampleClear": {
+   "en": "Clear examples",
+   "ar": "امسح الأمثلة"
+  }
+ },
+ "examples": [
+  {
+   "id": "e1",
+   "student": "Ali Hassan",
+   "row": 1,
+   "seat": 2,
+   "pair": "",
+   "front": true,
+   "added": "2026-12-15",
+   "notes": "Needs the front row"
+  },
+  {
+   "id": "e2",
+   "student": "Mariam Yusuf",
+   "row": 1,
+   "seat": 1,
+   "pair": "",
+   "front": true,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e3",
+   "student": "Omar Khalid",
+   "row": 2,
+   "seat": 1,
+   "pair": "quiet",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e4",
+   "student": "Layla Nasser",
+   "row": 2,
+   "seat": 2,
+   "pair": "quiet",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e5",
+   "student": "Yousef Amin",
+   "row": 3,
+   "seat": 1,
+   "pair": "",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e6",
+   "student": "Sara Idris",
+   "row": 3,
+   "seat": 2,
+   "pair": "",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e7",
+   "student": "Hana Saleh",
+   "row": 2,
+   "seat": 3,
+   "pair": "",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  },
+  {
+   "id": "e8",
+   "student": "Karim Adel",
+   "row": 3,
+   "seat": 3,
+   "pair": "",
+   "front": false,
+   "added": "2026-12-15",
+   "notes": ""
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "room",
+    "titleEn": "Read the room before you seat anyone",
+    "titleAr": "اقرأ الغرفة قبل أن تُجلس أحداً",
+    "subtitleEn": "Sightlines, aisles and the board decide more than the names do",
+    "subtitleAr": "خطوط النظر والممرات والسبورة تحدد أكثر من الأسماء",
+    "items": [
+     {
+      "id": "sight",
+      "titleEn": "Every seat sees the board without turning",
+      "titleAr": "كل مقعد يرى السبورة دون أن يلتف",
+      "bodyEn": "Stand at the back corner and look at the board. A student in the far seat who must twist their body to read it will stop reading it. If a desk fails that test, the desk is in the wrong place, not the student.",
+      "bodyAr": "قف في الزاوية الخلفية وانظر إلى السبورة. الطالب في أقصى مقعد يضطر إلى ليّ جسمه ليقرأ سيتوقف عن القراءة. إذا فشل المقعد في هذا الاختبار فالمقعد في المكان الخطأ لا الطالب.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Stand at the back corner and check each seat against the board",
+        "ar": "قف في الزاوية الخلفية وافحص كل مقعد مقابل السبورة"
+       },
+       {
+        "id": "t2",
+        "en": "Move the desks that fail, not the students",
+        "ar": "انقل المقاعد التي تفشل لا الطلاب"
+       }
+      ]
+     },
+     {
+      "id": "aisle",
+      "titleEn": "One clear aisle beats a tight block",
+      "titleAr": "ممر واضح خير من كتلة متراصة",
+      "bodyEn": "You need to reach any student in a few steps, and so does a student leaving in a hurry. One full desk-width clear at each side and a gap down the middle costs four desks and buys the room its movement.",
+      "bodyAr": "تحتاج أن تصل إلى أي طالب في خطوات، وكذلك الطالب الذي يخرج مسرعاً. عرض مقعد كامل خالٍ من كل جانب وفجوة في الوسط يكلفان أربعة مقاعد ويمنحان الغرفة حركتها.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Leave a full desk-width at each side",
+        "ar": "اترك عرض مقعد كاملاً من كل جانب"
+       }
+      ]
+     },
+     {
+      "id": "distance",
+      "titleEn": "The back row is a distance problem",
+      "titleAr": "الصف الأخير مشكلة مسافة",
+      "bodyEn": "Reading the board and hearing the teacher both get harder with every row back. If the room is deep, pull the rows in and leave the space at the back rather than spreading the class to the walls.",
+      "bodyAr": "قراءة السبورة والسماع يصعبان مع كل صف إلى الخلف. إن كانت الغرفة عميقة فقرّب الصفوف واترك الفراغ في الخلف بدل توزيع الفصل إلى الجدران.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Pull the rows toward the board and leave the depth at the back",
+        "ar": "قرّب الصفوف من السبورة واترك العمق في الخلف"
+       }
+      ]
+     },
+     {
+      "id": "door",
+      "titleEn": "Seat the door traffic, not the whole class",
+      "titleAr": "رتّب حركة الباب لا الفصل كله",
+      "bodyEn": "The seats nearest the door take the disturbance every time someone enters or leaves. Put students who cope with interruption there, and keep the students who lose focus away from it.",
+      "bodyAr": "المقاعد القريبة من الباب تتلقى الإزعاج كلما دخل أو خرج أحد. ضع فيها الطلاب الذين يتحملون المقاطعة، وأبعد عنها من يفقد تركيزه.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Decide who sits near the door on purpose",
+        "ar": "حدد من يجلس قرب الباب بقرار لا بالصدفة"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rules",
+    "titleEn": "Rules that hold for a term",
+    "titleAr": "قواعد تصمد فصلاً كاملاً",
+    "subtitleEn": "Two rules you can check are worth ten you cannot",
+    "subtitleAr": "قاعدتان قابلتان للفحص أفضل من عشر لا تُفحص",
+    "items": [
+     {
+      "id": "apart",
+      "titleEn": "Keep-apart is a pair, not a mood",
+      "titleAr": "التفريق زوج لا مزاج",
+      "bodyEn": "A keep-apart rule names two students and holds until you change it. Give the pair one word in the app and the grid warns you when their seats end up side by side. A rule that lives in your head is a rule you will break on a busy Monday.",
+      "bodyAr": "قاعدة التفريق تسمّي طالبين وتبقى حتى تغيّرها. أعطِ الزوج كلمة واحدة في التطبيق وسينبهك المخطط عندما يتجاور مقعداهما. القاعدة التي تعيش في رأسك ستنكسر في يوم مزدحم.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Name the pairs that must not sit together",
+        "ar": "سمِّ الأزواج التي يجب ألا تتجاور"
+       }
+      ]
+     },
+     {
+      "id": "front",
+      "titleEn": "The front row is for need, not for reward",
+      "titleAr": "المقدمة للحاجة لا للمكافأة",
+      "bodyEn": "Front-row places go to students who cannot see or hear well from the back, and to students whose attention needs the shorter distance. Two rows usually cover it. Using the front as a reward makes it unavailable when it is needed.",
+      "bodyAr": "مقاعد المقدمة لمن لا يرى أو لا يسمع جيداً من الخلف، ولمن يحتاج انتباهه مسافة أقصر. الصفان يكفيان عادة. واستخدام المقدمة مكافأةً يجعلها غير متاحة عند الحاجة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Mark the students who need the front",
+        "ar": "حدد الطلاب الذين يحتاجون المقدمة"
+       },
+       {
+        "id": "t2",
+        "en": "Check the front two rows are enough for all of them",
+        "ar": "تأكد أن الصفين الأولين يكفيان للجميع"
+       }
+      ]
+     },
+     {
+      "id": "groups",
+      "titleEn": "Mix the groups, do not sort them",
+      "titleAr": "اخلط المجموعات ولا تفرزها",
+      "bodyEn": "A group of four with one strong reader, one strong speaker and two quieter students works better than four strong students together. Sorting by level turns a seating plan into a label the class can read.",
+      "bodyAr": "مجموعة من أربعة فيها قارئ قوي ومتحدث قوي وطالبان أهدأ تعمل أفضل من أربعة أقوياء معاً. والفرز حسب المستوى يحوّل خطة الجلوس إلى لافتة يقرأها الفصل.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Give each group one strong reader",
+        "ar": "اجعل لكل مجموعة قارئاً قوياً"
+       }
+      ]
+     },
+     {
+      "id": "onechange",
+      "titleEn": "Change one thing at a time",
+      "titleAr": "غيّر شيئاً واحداً في المرة",
+      "bodyEn": "A new plan, a new group and a new rule on the same morning gives you no way to tell which change helped. Move one thing, give it a week, then move the next.",
+      "bodyAr": "خطة جديدة ومجموعة جديدة وقاعدة جديدة في صباح واحد لا تخبرك أي تغيير أفاد. غيّر شيئاً واحداً وامنحه أسبوعاً ثم غيّر التالي.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Change one thing this week, not three",
+        "ar": "غيّر شيئاً واحداً هذا الأسبوع لا ثلاثة"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "print",
+    "titleEn": "Print it and keep it honest",
+    "titleAr": "اطبعها وحافظ على صدقها",
+    "subtitleEn": "A plan nobody can read is a plan nobody follows",
+    "subtitleAr": "خطة لا يقرأها أحد لا يتبعها أحد",
+    "items": [
+     {
+      "id": "cards",
+      "titleEn": "Seat cards beat a wall chart",
+      "titleAr": "بطاقات المقاعد أفضل من مخطط على الجدار",
+      "bodyEn": "Print one card per seat with the name and the row, and put it on the desk. A student finds their place in seconds, and a substitute teacher can read the room without you.",
+      "bodyAr": "اطبع بطاقة لكل مقعد فيها الاسم والصف وضعها على الطاولة. يجد الطالب مكانه في ثوانٍ، ويستطيع المعلم البديل قراءة الغرفة دونك.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export the seat cards as PDF",
+        "ar": "صدّر بطاقات المقاعد PDF"
+       }
+      ]
+     },
+     {
+      "id": "rotate",
+      "titleEn": "Rotate on a date you wrote down",
+      "titleAr": "دوّر في تاريخ كتبته",
+      "bodyEn": "A plan that never changes gives the back row a whole term there. Set the next rotation date when you print, and rotate before habits set in: about half a term is enough.",
+      "bodyAr": "الخطة التي لا تتغير تمنح الصف الأخير فصلاً كاملاً فيه. حدد تاريخ التدوير التالي عند الطباعة، ودوّر قبل أن تتثبت العادات: نصف فصل يكفي.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write the next rotation date before you print",
+        "ar": "اكتب تاريخ التدوير التالي قبل الطباعة"
+       }
+      ]
+     },
+     {
+      "id": "check",
+      "titleEn": "Check the warnings before you print",
+      "titleAr": "افحص التحذيرات قبل الطباعة",
+      "bodyEn": "The grid flags a keep-apart pair that ended up together and a front-row student placed behind the second row. Every warning is a decision you made by accident; read them once, then print.",
+      "bodyAr": "ينبهك المخطط إلى زوج تفريق تجاور، وإلى طالب يحتاج المقدمة وُضع بعد الصف الثاني. كل تحذير قرار اتخذته بالخطأ؛ اقرأها مرة ثم اطبع.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Clear every warning or accept it on purpose",
+        "ar": "امسح كل تحذير أو اقبله بقرار"
+       }
+      ]
+     },
+     {
+      "id": "share",
+      "titleEn": "Keep the plan where the class can see it",
+      "titleAr": "أبقِ الخطة حيث يراها الفصل",
+      "bodyEn": "The plan belongs on the wall, not in your bag. A class that can see the arrangement stops asking where to sit, and you stop repeating it five times a lesson.",
+      "bodyAr": "الخطة مكانها الجدار لا حقيبتك. الفصل الذي يرى الترتيب يتوقف عن السؤال أين يجلس، وتتوقف أنت عن تكراره خمس مرات في الحصة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Put the printed plan on the wall",
+        "ar": "علّق الخطة المطبوعة على الجدار"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
