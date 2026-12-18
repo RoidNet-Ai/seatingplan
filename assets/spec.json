@@ -251,7 +251,7 @@
    "seat": 2,
    "pair": "",
    "front": true,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": "Needs the front row"
   },
   {
@@ -261,7 +261,7 @@
    "seat": 1,
    "pair": "",
    "front": true,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -271,7 +271,7 @@
    "seat": 1,
    "pair": "quiet",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -281,7 +281,7 @@
    "seat": 2,
    "pair": "quiet",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -291,7 +291,7 @@
    "seat": 1,
    "pair": "",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -301,7 +301,7 @@
    "seat": 2,
    "pair": "",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -311,7 +311,7 @@
    "seat": 3,
    "pair": "",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   },
   {
@@ -321,7 +321,7 @@
    "seat": 3,
    "pair": "",
    "front": false,
-   "added": "2026-12-15",
+   "added": "@today-4",
    "notes": ""
   }
  ],
