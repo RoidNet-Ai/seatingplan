@@ -241,6 +241,14 @@
   "exampleClear": {
    "en": "Clear examples",
    "ar": "امسح الأمثلة"
+  },
+  "en": {
+   "exportTitle": "Export the class",
+   "exportBody": "One file with every seat, its row and its warnings. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "صدّر الفصل",
+   "exportBody": "ملف واحد فيه كل مقعد وصفه وتحذيراته. CSV يفتح في جدول، وPDF هو ما تطبعه."
   }
  },
  "examples": [
