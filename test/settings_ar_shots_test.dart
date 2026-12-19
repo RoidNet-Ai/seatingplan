@@ -126,7 +126,8 @@ void _size(WidgetTester tester) {
 
 Future<void> _shell(WidgetTester tester, AppController controller) async {
   await tester.pumpWidget(RoidApp(controller: controller));
-  await tester.pump(const Duration(milliseconds: 200));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 /// A single page in the app's own theme and scope, so a capture does not depend
@@ -152,7 +153,8 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
       ),
     ),
   );
-  await tester.pump(const Duration(milliseconds: 200));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 void main() {
