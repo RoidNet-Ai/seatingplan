@@ -67,6 +67,34 @@
        "ar": "حدد من يجلس قرب الباب بقرار لا بالصدفة"
       }
      ]
+    },
+    {
+     "id": "light",
+     "titleEn": "Light and glare before aesthetics",
+     "titleAr": "الإضاءة والانعكاس قبل الجمال",
+     "bodyEn": "A seat facing a window works at nine and is unreadable at three, and a projector washes out the front two rows on the side nearest the screen. Walk the room at the hour you teach before you decide the grid, not after a month of squinting.",
+     "bodyAr": "المقعد المواجه للنافذة يكون جيداً في التاسعة وغير مقروء في الثالثة، والعارض يغسل الصفين الأولين في الجهة الأقرب للشاشة. امشِ الغرفة في الساعة التي تُدرّس فيها قبل أن تقرر الشبكة، لا بعد شهر من التحديق.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Check the room at the hour you actually teach",
+       "ar": "افحص الغرفة في الساعة التي تدرّس فيها فعلاً"
+      }
+     ]
+    },
+    {
+     "id": "exit",
+     "titleEn": "The seat nearest the door",
+     "titleAr": "المقعد الأقرب للباب",
+     "bodyEn": "The seat by the door is the one that leaves first and the one that is easiest to distract. Put a student who settles quickly there, not the one you are trying to keep in: the exit seat amplifies whatever the student already does.",
+     "bodyAr": "المقعد عند الباب هو أول ما يخرج وأسهل ما يُشتَّت. ضع فيه طالباً يهدأ سريعاً، لا طالباً تحاول إبقاءه: مقعد الخروج يضخّم ما يفعله الطالب أصلاً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Put a settled student by the door, not a restless one",
+       "ar": "ضع طالباً هادئاً عند الباب لا طالباً قلِقاً"
+      }
+     ]
     }
    ]
   },
@@ -137,6 +165,34 @@
        "ar": "غيّر شيئاً واحداً هذا الأسبوع لا ثلاثة"
       }
      ]
+    },
+    {
+     "id": "access",
+     "titleEn": "Access needs come first, every time",
+     "titleAr": "احتياجات الوصول أولاً دائماً",
+     "bodyEn": "A student who needs a clear path, a seat at a table rather than a desk, or a place away from a flickering light is not a preference to weigh against the chart. Place them first, then build the rest of the room around what is left.",
+     "bodyAr": "الطالب الذي يحتاج ممراً واضحاً أو مقعداً على طاولة لا مكتب أو مكاناً بعيداً عن ضوء خافق ليس تفضيلاً يوازن ضد المخطط. ضعه أولاً ثم ابنِ بقية الغرفة على ما تبقى.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Place access needs before anyone else",
+       "ar": "ضع احتياجات الوصول قبل أي أحد"
+      }
+     ]
+    },
+    {
+     "id": "quiet",
+     "titleEn": "Quiet is a seat, not a student",
+     "titleAr": "الهدوء مقعد لا طالب",
+     "bodyEn": "Two talkative students in the same corner is a seating decision you made, not a personality you discovered. Split the corner rather than the friendship, and keep the pair apart by distance rather than by an aisle if you want them still able to help each other.",
+     "bodyAr": "طالبان كثيرا الكلام في الزاوية نفسها قرار جلوس اتخذته لا شخصية اكتشفتها. افصل الزاوية لا الصداقة، وأبقِ الاثنين متباعدين بالمسافة لا بالممر إن أردتهما ما زالا قادرين على مساعدة بعضهما.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Move the corner, not the friendship",
+       "ar": "حرّك الزاوية لا الصداقة"
+      }
+     ]
     }
    ]
   },
@@ -200,6 +256,215 @@
        "id": "t1",
        "en": "Put the printed plan on the wall",
        "ar": "علّق الخطة المطبوعة على الجدار"
+      }
+     ]
+    },
+    {
+     "id": "sub",
+     "titleEn": "What a cover teacher needs",
+     "titleAr": "ما يحتاجه المدرّس البديل",
+     "bodyEn": "A cover teacher gets one page: the grid with names in the seats, the two keep-apart pairs marked, and a line saying where the plan lives. Anything they have to interpret from a colour code is a decision they will get wrong at eight in the morning.",
+     "bodyAr": "يحتاج المدرّس البديل صفحة واحدة: الشبكة بالأسماء في المقاعد، والزوجان المفروقان معلّمان، وسطر يقول أين تجد الخطة. وأي شيء عليه تفسيره من رمز لوني قرار سيخطئ فيه في الثامنة صباحاً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Print one page with names, pairs and where the plan lives",
+       "ar": "اطبع صفحة واحدة بالأسماء والأزواج ومكان الخطة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "layouts",
+   "titleEn": "Four layouts and when each one works",
+   "titleAr": "أربعة ترتيبات ومتى يصلح كل منها",
+   "subtitleEn": "Rows for the test, pods for the task, a horseshoe for the discussion",
+   "subtitleAr": "الصفوف للاختبار، والمجموعات للمهمة، والحدوة للنقاش",
+   "items": [
+    {
+     "id": "rows",
+     "titleEn": "Rows: attention forward",
+     "titleAr": "الصفوف: الانتباه إلى الأمام",
+     "bodyEn": "Rows point every face at the board and make copying easy, which is why they suit a test and a direct explanation. They also make group work awkward, because a pair has to turn and the student behind cannot see. Use rows when the lesson is one voice at the front.",
+     "bodyAr": "توجّه الصفوف كل وجه إلى السبورة وتسهّل النسخ، ولذلك تناسب الاختبار والشرح المباشر. لكنها تُصعّب العمل الجماعي لأن الاثنين يجب أن يستديرا ومن خلفهما لا يرى. استخدم الصفوف حين يكون الدرس صوتاً واحداً في المقدمة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Use rows when the lesson is one voice at the front",
+       "ar": "استخدم الصفوف حين يكون الدرس صوتاً واحداً في المقدمة"
+      }
+     ]
+    },
+    {
+     "id": "pairs",
+     "titleEn": "Pairs: talk without turning",
+     "titleAr": "الثنائيات: حديث بلا استدارة",
+     "bodyEn": "Two desks side by side give a pair a shared surface and a shoulder-to-shoulder talk that does not need a chair moved. It is the cheapest layout to change back, which matters when the next lesson needs rows.",
+     "bodyAr": "مكتبان متجاوران يمنحان الثنائي سطحاً مشتركاً وحديثاً كتفاً بكتف دون تحريك كرسي. وهو أرخص ترتيب في العودة، وهذا يهم حين يحتاج الدرس التالي صفوفاً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Pair the desks you can put back in one move",
+       "ar": "اجعل الثنائيات قابلة للعودة بحركة واحدة"
+      }
+     ]
+    },
+    {
+     "id": "pods",
+     "titleEn": "Pods: four is the limit",
+     "titleAr": "المجموعات: أربعة هو الحد",
+     "bodyEn": "Four students around two desks is a group; five is a group with someone left out, and six is two groups arguing. Pods suit a task with roles, and they need the aisle kept clear or the room becomes a maze for everyone walking.",
+     "bodyAr": "أربعة طلاب حول مكتبين مجموعة؛ وخمسة مجموعة فيها مهمَل، وستة مجموعتان تتنازعان. تناسب المجموعات مهمة بأدوار، وتحتاج ممراً واضحاً وإلا صارت الغرفة متاهة لكل من يمشي.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Keep pods at four and the aisle clear",
+       "ar": "أبقِ المجموعات أربعة والممر واضحاً"
+      }
+     ]
+    },
+    {
+     "id": "horseshoe",
+     "titleEn": "Horseshoe: everyone can see everyone",
+     "titleAr": "الحدوة: كل واحد يرى الجميع",
+     "bodyEn": "A horseshoe puts every student on a curve facing the front and each other, which is why it suits discussion and a seminar. It costs seats: a horseshoe holds fewer students than rows in the same room, so check the count before you commit a class to it.",
+     "bodyAr": "تضع الحدوة كل طالب على منحنى يواجه المقدمة وبعضهم، ولذلك تناسب النقاش والحلقة الدراسية. لكنها تكلّف مقاعد: الحدوة تتسع لطلاب أقل من الصفوف في الغرفة نفسها، فتحقق من العدد قبل أن تلتزم بها.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Count the seats a horseshoe costs before choosing it",
+       "ar": "احسب المقاعد التي تخسرها الحدوة قبل اختيارها"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rotate",
+   "titleEn": "Rotation and fairness",
+   "titleAr": "التدوير والعدالة",
+   "subtitleEn": "Who sat where, and who has been at the back all term",
+   "subtitleAr": "من جلس أين، ومن ظل في الخلف طول الفصل",
+   "items": [
+    {
+     "id": "fair",
+     "titleEn": "Nobody lives in the back row",
+     "titleAr": "لا أحد يسكن الصف الأخير",
+     "bodyEn": "A chart that never changes gives the same students the back for a whole term, and the back is where attention goes to die. Rotate on a fixed date, record the date, and the rotation becomes a fact you can show a parent rather than a good intention.",
+     "bodyAr": "المخطط الذي لا يتغير يمنح الطلاب أنفسهم الخلف طوال الفصل، والخلف حيث يموت الانتباه. دوّر في تاريخ محدد وسجّل التاريخ، فيصبح التدوير حقيقة تعرضها على ولي الأمر لا نية حسنة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the rotation date before the term starts",
+       "ar": "اكتب تاريخ التدوير قبل بدء الفصل"
+      }
+     ]
+    },
+    {
+     "id": "history",
+     "titleEn": "The seat history is the argument",
+     "titleAr": "سجل المقاعد هو الحجة",
+     "bodyEn": "When a parent asks why their child is at the back, a list of the dates and seats answers it in one line. Keep the record of who sat where and when: a chart you overwrote is a chart you cannot defend.",
+     "bodyAr": "حين يسأل ولي الأمر لماذا ابنه في الخلف، تجيب قائمة التواريخ والمقاعد في سطر واحد. احفظ سجل من جلس أين ومتى: فالمخطط الذي محوته لا يمكن الدفاع عنه.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Keep the dated record, not just the current chart",
+       "ar": "احفظ السجل المؤرخ لا المخطط الحالي فقط"
+      }
+     ]
+    },
+    {
+     "id": "move",
+     "titleEn": "Move one thing at a time",
+     "titleAr": "حرّك شيئاً واحداً في المرة",
+     "bodyEn": "A new term with a new layout, new pairs and a new rule gives you three suspects when something goes wrong. Change the layout first, watch a week, then change the pairs: one change at a time is what makes a seating decision testable.",
+     "bodyAr": "فصل جديد بترتيب جديد وأزواج جديدة وقاعدة جديدة يمنحك ثلاثة مشتبهين حين يحدث خلل. غيّر الترتيب أولاً وراقب أسبوعاً ثم غيّر الأزواج: التغيير الواحد في المرة هو ما يجعل قرار الجلوس قابلاً للاختبار.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Change the layout before you change the pairs",
+       "ar": "غيّر الترتيب قبل تغيير الأزواج"
+      }
+     ]
+    },
+    {
+     "id": "ask",
+     "titleEn": "Ask the class once a term",
+     "titleAr": "اسأل الصف مرة كل فصل",
+     "bodyEn": "Students notice what a chart does that you cannot see from the front: who is behind a tall student, who cannot see the board past the projector. One anonymous question a term catches the seat that looks fine on paper and is wrong in the room.",
+     "bodyAr": "يلاحظ الطلاب ما يفعله المخطط ولا تراه أنت من المقدمة: من يجلس خلف طالب طويل، ومن لا يرى السبورة خلف العارض. سؤال مجهول مرة كل فصل يكشف المقعد الذي يبدو صحيحاً على الورق وخاطئاً في الغرفة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Ask one anonymous question about the seats",
+       "ar": "اسأل سؤالاً مجهولاً واحداً عن المقاعد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "titleEn": "Handing the room to someone else",
+   "titleAr": "تسليم الغرفة لغيرك",
+   "subtitleEn": "A substitute, a cover lesson, a room you share",
+   "subtitleAr": "بديل أو درس تغطية أو غرفة مشتركة",
+   "items": [
+    {
+     "id": "page",
+     "titleEn": "One page, in the room",
+     "titleAr": "صفحة واحدة في الغرفة",
+     "bodyEn": "The plan belongs where the lesson happens: a printed page in the room, not a file on a laptop in a bag. If the chart only exists on your phone, the cover teacher seats the class from memory and your keep-apart pair sits together.",
+     "bodyAr": "الخطة مكانها حيث يحدث الدرس: صفحة مطبوعة في الغرفة لا ملف على حاسوب في حقيبة. وإن كان المخطط على هاتفك وحده جلس البديل بالذاكرة وجلس الزوج المفروق معاً.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Print the page and leave it in the room",
+       "ar": "اطبع الصفحة واتركها في الغرفة"
+      }
+     ]
+    },
+    {
+     "id": "shared",
+     "titleEn": "A shared room needs a smaller chart",
+     "titleAr": "الغرفة المشتركة تحتاج مخططاً أصغر",
+     "bodyEn": "If two teachers use the room, a chart that assumes your furniture will be wrong by second period. Mark the seats that must not move and treat the rest as movable, so the other teacher can teach without undoing your pair work.",
+     "bodyAr": "إن استخدم الغرفة مدرّسان فالمخطط الذي يفترض أثاثك سيكون خاطئاً في الحصة الثانية. علّم المقاعد التي لا تتحرك واعتبر الباقي قابلاً للتحريك، ليتمكن المدرّس الآخر من التدريس دون إلغاء عملك.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Mark the seats that must not move",
+       "ar": "علّم المقاعد التي لا يجب أن تتحرك"
+      }
+     ]
+    },
+    {
+     "id": "absent",
+     "titleEn": "The absent-student shuffle",
+     "titleAr": "تبديل الغائبين",
+     "bodyEn": "Three absences should not mean a new chart. Leave the empty seat empty and let the room absorb it; a chart that reshuffles for every absence teaches the class that the plan is provisional and worth arguing about.",
+     "bodyAr": "ثلاثة غيابات لا تعني مخططاً جديداً. اترك المقعد الفارغ فارغاً ودع الغرفة تمتصه؛ فالمخطط الذي يعيد الترتيب لكل غياب يعلّم الصف أن الخطة مؤقتة وتستحق الجدال.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Leave the empty seat empty",
+       "ar": "اترك المقعد الفارغ فارغاً"
+      }
+     ]
+    },
+    {
+     "id": "review",
+     "titleEn": "Review it at the halfway point",
+     "titleAr": "راجعه في منتصف الفصل",
+     "bodyEn": "A chart set in September is a guess about October. Look at it again at the halfway point with two questions: who has not moved, and which pair is still costing attention every lesson. Change those two things and leave the rest alone.",
+     "bodyAr": "المخطط الموضوع في سبتمبر تخمين عن أكتوبر. انظر إليه في المنتصف بسؤالين: من لم يتحرك، وأي زوج ما زال يكلّف انتباهاً كل حصة. غيّر هذين الأمرين واترك الباقي.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Re-read the chart at the halfway point",
+       "ar": "أعد قراءة المخطط في منتصف الفصل"
       }
      ]
     }
