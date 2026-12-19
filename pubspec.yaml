@@ -1,5 +1,5 @@
 name: seatingplan
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "Arrange a classroom seating plan: rows and desks you drag, rules that keep certain students apart or near the front, a sightline check against the board, and a printable seat-card export."
 publish_to: 'none'
 version: 1.0.0+1
 
