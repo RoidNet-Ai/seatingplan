@@ -13,7 +13,12 @@ class AdConfig {
 
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF');
+  /// Proof builds may serve Google's public test ads so a device can prove the
+  /// ad path end to end. The flag is a compile-time constant ANDed with
+  /// kReleaseMode, also a compile-time constant, so a release build cannot
+  /// take this path at all: it is not merely unused, it is compiled out.
+  static const bool proofMode =
+      bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
   /// Every banner in this engine asks for non-personalised ads, because the
   /// store listing declares no tracking and no ATT prompt. A default
