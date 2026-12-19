@@ -11,6 +11,7 @@ import 'package:seatingplan/core/theme.dart';
 import 'package:seatingplan/data/store.dart';
 import 'package:seatingplan/ui/settings_page.dart';
 import 'package:seatingplan/ui/tools_page.dart';
+import 'package:seatingplan/ui/record_editor.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
