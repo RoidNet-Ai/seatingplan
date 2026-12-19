@@ -1,3 +1,8 @@
+> **Superseded.** This app's screens now live in **Teacher Kit: Plan, Seat, Mark**
+> in the `attendance` repo (`RoidNet-Ai/attendance`, package `com.roidnet.attendance`):
+> the plan, the seating grid and the marking grid are parts of that one app, over
+> one roster. This repo is kept exactly as it was and nothing here is published.
+
 # Seating Plan: Classroom
 
 Drag desks, keep two students apart, see the warnings before you print
