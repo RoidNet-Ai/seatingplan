@@ -16,6 +16,9 @@ Future<void> showSeatClassSheet(BuildContext context) async {
   final names = TextEditingController();
   var layout = 0; // 0 rows, 1 pairs, 2 horseshoe
   var columns = 6;
+  // An empty box and a tap used to return in silence, which reads as a broken
+  // button. The sheet now says what is missing, in the field's own error line.
+  var emptyTap = false;
 
   await showModalBottomSheet<void>(
     context: context,
@@ -41,17 +44,28 @@ Future<void> showSeatClassSheet(BuildContext context) async {
               arabic
                   ? 'الصق الأسماء، اسماً في كل سطر. الأزواج المفروقة والمقاعد الأمامية تُحترم.'
                   : 'Paste the names, one per line. Keep-apart pairs and front-row needs are respected.',
-              style: TextStyle(fontSize: 12, color: p.ink.withValues(alpha: 0.6)),
+              style: TextStyle(
+                fontSize: 12,
+                color: p.ink.withValues(alpha: 0.6),
+              ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: names,
               maxLines: 5,
               minLines: 3,
+              onChanged: (_) {
+                if (emptyTap) setSheet(() => emptyTap = false);
+              },
               decoration: InputDecoration(
                 hintText: 'Ali Hassan\nMariam Yusuf\nOmar Khalid',
                 border: const OutlineInputBorder(),
                 isDense: true,
+                errorText: emptyTap
+                    ? (arabic
+                          ? 'الصق اسماً واحداً على الأقل.'
+                          : 'Paste at least one name.')
+                    : null,
               ),
             ),
             const SizedBox(height: 12),
@@ -66,9 +80,18 @@ Future<void> showSeatClassSheet(BuildContext context) async {
                       isDense: true,
                     ),
                     items: [
-                      DropdownMenuItem(value: 0, child: Text(arabic ? 'صفوف' : 'Rows')),
-                      DropdownMenuItem(value: 1, child: Text(arabic ? 'ثنائيات' : 'Pairs')),
-                      DropdownMenuItem(value: 2, child: Text(arabic ? 'حدوة' : 'Horseshoe')),
+                      DropdownMenuItem(
+                        value: 0,
+                        child: Text(arabic ? 'صفوف' : 'Rows'),
+                      ),
+                      DropdownMenuItem(
+                        value: 1,
+                        child: Text(arabic ? 'ثنائيات' : 'Pairs'),
+                      ),
+                      DropdownMenuItem(
+                        value: 2,
+                        child: Text(arabic ? 'حدوة' : 'Horseshoe'),
+                      ),
                     ],
                     onChanged: (v) => setSheet(() => layout = v ?? 0),
                   ),
@@ -103,7 +126,10 @@ Future<void> showSeatClassSheet(BuildContext context) async {
                           .map((e) => e.trim())
                           .where((e) => e.isNotEmpty)
                           .toList();
-                      if (list.isEmpty) return;
+                      if (list.isEmpty) {
+                        setSheet(() => emptyTap = true);
+                        return;
+                      }
                       final seated = _seat(
                         c,
                         names: list,
@@ -143,7 +169,8 @@ List<Map<String, dynamic>> _seat(
   };
   final pairs = <String, String>{
     for (final r in c.records)
-      if ('${r['pair'] ?? ''}'.isNotEmpty) '${r['student'] ?? ''}': '${r['pair']}',
+      if ('${r['pair'] ?? ''}'.isNotEmpty)
+        '${r['student'] ?? ''}': '${r['pair']}',
   };
 
   // Front-row needs are placed first so they can take the first two rows before
@@ -226,7 +253,9 @@ List<Map<String, dynamic>> _seat(
     final previous = existing[name];
     out.add({
       ...?previous,
-      'id': previous?['id'] ?? '${DateTime.now().microsecondsSinceEpoch}$name'.hashCode.toString(),
+      'id':
+          previous?['id'] ??
+          '${DateTime.now().microsecondsSinceEpoch}$name'.hashCode.toString(),
       'student': name,
       'row': chosen[0],
       'seat': chosen[1],
