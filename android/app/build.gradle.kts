@@ -10,12 +10,18 @@ plugins {
 // CI (ADMOB_APP_ID_ANDROID); the Google test app id is only the fallback so a
 // proof build can start the SDK. Store builds inject the real id, and the Dart
 // side still refuses to request an ad unless the unit ids are real too.
+// A proof build may carry Google's sample app id, and a release build can never
+// be a proof build: the task name is the last word, whatever the environment says.
+val proofRequested: Boolean =
+    System.getenv("ADMOB_PROOF") == "true" &&
+        !gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
-        ?.takeIf { it.startsWith("ca-app-pub-") }
-        ?: ""
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: (if (proofRequested) "ca-app-pub-3940256099942544~3347511713" else "")
 
 if (admobAppId.isEmpty()) {
     val admobMessage = listOf(
@@ -36,16 +42,41 @@ if (admobAppId.isEmpty()) {
     logger.lifecycle("ADMOB: application id $admobAppId")
 }
 
+// The release key comes from CI secrets, written to key.properties. The workflow
+// writes the file even when the secrets are empty, so existence is not enough:
+// sign with it only when it carries every value the signing config needs.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
-// The workflow writes key.properties even when the keystore secrets are empty,
-// so existence alone is not enough: sign with it only when it carries real values.
-val hasReleaseKey = keystorePropertiesFile.exists() &&
-    !keystoreProperties.getProperty("storePassword").isNullOrBlank() &&
-    !keystoreProperties.getProperty("keyAlias").isNullOrBlank()
+val keyParts = listOf("storePassword", "keyAlias", "storeFile")
+val missingKeyParts = keyParts.filter { keystoreProperties.getProperty(it).isNullOrBlank() }
+val hasReleaseKey = keystorePropertiesFile.exists() && missingKeyParts.isEmpty()
+
+// A debug-signed bundle is only ever a local convenience. A bundle built on CI is
+// the only kind that can reach a store, so a CI release build with no complete
+// key is a build that must fail here, in words that say what to set, rather than
+// produce an artifact that is quietly signed with the debug certificate and then
+// rejected at upload - or worse, accepted once and pinned to that certificate.
+val isCi: Boolean =
+    System.getenv("CI") == "true" || System.getenv("GITHUB_ACTIONS") == "true"
+val releaseRequested: Boolean =
+    gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+if (isCi && releaseRequested && !hasReleaseKey) {
+    throw GradleException(
+        listOf(
+            "SIGNING: a CI release build has no complete signing key.",
+            "  android/key.properties is " +
+                (if (keystorePropertiesFile.exists()) "present" else "missing") +
+                " and lacks: " + (missingKeyParts.joinToString(", ").ifEmpty { "nothing" }),
+            "  A CI-built bundle cannot be signed with the debug certificate.",
+            "  Set the keystore secrets (storePassword, keyAlias, keyPassword, storeFile)",
+            "  so the release workflow writes a complete android/key.properties.",
+            "  A local release build still falls back to the debug key.",
+        ).joinToString("\n"),
+    )
+}
 
 android {
     namespace = "com.roidnet.seatingplan"
@@ -87,7 +118,10 @@ android {
 
     buildTypes {
         release {
-            // Release key comes from CI secrets only; falls back to debug signing for test builds.
+            // The real key when there is one. With no key this falls back to the
+            // debug certificate so a local `flutter run --release` still works;
+            // on CI the guard above has already failed the build, because a
+            // CI-built bundle can only ever be the one that reaches a store.
             signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {
