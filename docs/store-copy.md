@@ -31,7 +31,7 @@ No account, no server, no analytics.
 - Seat cards and CSV export
 - Arabic and English, offline
 
-Free for up to 40 desks. One purchase removes the ads and lifts that limit.
+The app holds up to 40 desks as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -47,7 +47,7 @@ Arabic:
 - بطاقات مقاعد وتصدير CSV
 - العربية والإنجليزية، دون إنترنت
 
-مجاني حتى 40 مقعداً. عملية شراء واحدة تزيل الإعلانات وترفع هذا الحد.
+يحفظ التطبيق ما يصل إلى 40 مقعداً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
 ## App Store
 
@@ -63,8 +63,8 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  seating plan,classroom seating,seating chart,teacher,class layout,printable,offline
-    AR  خطة الجلوس,ترتيب الفصل,مخطط المقاعد,معلم,توزيع الطلاب,للطباعة,دون إنترنت
+    EN  desks,students,layout,chart,rows,arrangement,printable,rules,offline,arabic
+    AR  مقاعد,طلاب,ترتيب,مخطط,صفوف,قواعد,طباعة,دون,إنترنت,عربي
 
 ### Description
 
@@ -76,7 +76,7 @@ two blocks. No separate text is kept, so the two stores cannot drift.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 40 desks.
+  the ads and lifts the limit of 40 desks.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
