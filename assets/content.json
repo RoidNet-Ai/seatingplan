@@ -12,7 +12,7 @@
      "titleEn": "Every seat sees the board without turning",
      "titleAr": "كل مقعد يرى السبورة دون أن يلتف",
      "bodyEn": "Stand at the back corner and look at the board. A student in the far seat who must twist their body to read it will stop reading it. If a desk fails that test, the desk is in the wrong place, not the student.",
-     "bodyAr": "قف في الزاوية الخلفية وانظر إلى السبورة. الطالب في أقصى مقعد يضطر إلى ليّ جسمه ليقرأ سيتوقف عن القراءة. إذا فشل المقعد في هذا الاختبار فالمقعد في المكان الخطأ لا الطالب.",
+     "bodyAr": "قف في الزاوية الخلفية وانظر إلى السبورة. الطالب في أقصى مقعد مضطرٌ إلى ليّ جسمه كي يقرأ، وسيتوقف عن القراءة. إذا فشل المقعد في هذا الاختبار فالمقعد في المكان الخطأ لا الطالب.",
      "tasks": [
       {
        "id": "t1",
@@ -73,7 +73,7 @@
      "titleEn": "Light and glare before aesthetics",
      "titleAr": "الإضاءة والانعكاس قبل الجمال",
      "bodyEn": "A seat facing a window works at nine and is unreadable at three, and a projector washes out the front two rows on the side nearest the screen. Walk the room at the hour you teach before you decide the grid, not after a month of squinting.",
-     "bodyAr": "المقعد المواجه للنافذة يكون جيداً في التاسعة وغير مقروء في الثالثة، والعارض يغسل الصفين الأولين في الجهة الأقرب للشاشة. امشِ الغرفة في الساعة التي تُدرّس فيها قبل أن تقرر الشبكة، لا بعد شهر من التحديق.",
+     "bodyAr": "المقعد المواجه للنافذة يكون جيداً في التاسعة وغير مقروء في الثالثة، والعارض يُبهت الصفين الأولين في الجهة الأقرب للشاشة. امشِ الغرفة في الساعة التي تُدرّس فيها قبل أن تقرر الشبكة، لا بعد شهر من التحديق.",
      "tasks": [
       {
        "id": "t1",
@@ -287,7 +287,7 @@
      "titleEn": "Rows: attention forward",
      "titleAr": "الصفوف: الانتباه إلى الأمام",
      "bodyEn": "Rows point every face at the board and make copying easy, which is why they suit a test and a direct explanation. They also make group work awkward, because a pair has to turn and the student behind cannot see. Use rows when the lesson is one voice at the front.",
-     "bodyAr": "توجّه الصفوف كل وجه إلى السبورة وتسهّل النسخ، ولذلك تناسب الاختبار والشرح المباشر. لكنها تُصعّب العمل الجماعي لأن الاثنين يجب أن يستديرا ومن خلفهما لا يرى. استخدم الصفوف حين يكون الدرس صوتاً واحداً في المقدمة.",
+     "bodyAr": "توجّه الصفوف كل وجه إلى السبورة وتسهّل النسخ، ولذلك تناسب الاختبار والشرح المباشر. لكنها تُصعّب العمل الجماعي، لأن الاثنين يجب أن يستديرا، والطالب الذي خلفهما لا يرى. استخدم الصفوف حين يكون الدرس صوتاً واحداً في المقدمة.",
      "tasks": [
       {
        "id": "t1",
@@ -315,7 +315,7 @@
      "titleEn": "Pods: four is the limit",
      "titleAr": "المجموعات: أربعة هو الحد",
      "bodyEn": "Four students around two desks is a group; five is a group with someone left out, and six is two groups arguing. Pods suit a task with roles, and they need the aisle kept clear or the room becomes a maze for everyone walking.",
-     "bodyAr": "أربعة طلاب حول مكتبين مجموعة؛ وخمسة مجموعة فيها مهمَل، وستة مجموعتان تتنازعان. تناسب المجموعات مهمة بأدوار، وتحتاج ممراً واضحاً وإلا صارت الغرفة متاهة لكل من يمشي.",
+     "bodyAr": "أربعة طلاب حول مكتبين مجموعة؛ وخمسة مجموعة فيها مُستبعَد، وستة مجموعتان تتنازعان. تناسب المجموعات مهمة بأدوار، وتحتاج ممراً واضحاً وإلا صارت الغرفة متاهة لكل من يمشي.",
      "tasks": [
       {
        "id": "t1",
