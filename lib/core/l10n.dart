@@ -18,12 +18,25 @@ class L {
   /// English uses one and many.
   String tn(String key, int n) {
     final v = n.abs();
-    final form = !isArabic
-        ? (v == 1 ? 'one' : 'many')
-        : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
-    final table = _map['$key.$form'] ?? baseStrings[code]?['$key.$form'];
-    final fallback = _map[key] ?? baseStrings[code]?[key] ?? key;
-    return d((table ?? fallback).replaceAll('{n}', '$v'));
+    // Nothing is its own form. A count of zero was reading as the three-to-ten
+    // plural, which is wrong in both languages and only latent while every
+    // counted line is guarded above zero.
+    final form = v == 0
+        ? 'zero'
+        : !isArabic
+            ? (v == 1 ? 'one' : 'many')
+            : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
+    final forms = <String>[
+      form,
+      if (form != 'few') 'few',
+      if (form != 'many') 'many',
+    ];
+    for (final f in forms) {
+      final hit = _map['$key.$f'] ?? baseStrings[code]?['$key.$f'];
+      if (hit != null) return d(hit.replaceAll('{n}', '$v'));
+    }
+    final bare = _map[key] ?? baseStrings[code]?[key] ?? key;
+    return d(bare.replaceAll('{n}', '$v'));
   }
 
   /// Latin digits in every language, and a number run kept in written order
@@ -153,6 +166,61 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.two': '{n} items',
     'itemsCount.few': '{n} items',
     'itemsCount.many': '{n} items',
+    'daysUntil.zero': 'no days',
+    'daysUntil.one': '1 day',
+    'daysUntil.two': '2 days',
+    'daysUntil.few': '{n} days',
+    'daysUntil.many': '{n} days',
+    'topicsLeft.zero': 'no topics left',
+    'topicsLeft.one': '1 topic left',
+    'topicsLeft.two': '{n} topics left',
+    'topicsLeft.few': '{n} topics left',
+    'topicsLeft.many': '{n} topics left',
+    'topicsCount.zero': 'no topics',
+    'topicsCount.one': '1 topic',
+    'topicsCount.two': '{n} topics',
+    'topicsCount.few': '{n} topics',
+    'topicsCount.many': '{n} topics',
+    'sessionsPerDay.zero': 'no sessions a day',
+    'sessionsPerDay.one': '1 session/day',
+    'sessionsPerDay.two': '{n} sessions/day',
+    'sessionsPerDay.few': '{n} sessions/day',
+    'sessionsPerDay.many': '{n} sessions/day',
+    'cardsCount.zero': 'no cards',
+    'cardsCount.one': '1 card',
+    'cardsCount.two': '{n} cards',
+    'cardsCount.few': '{n} cards',
+    'cardsCount.many': '{n} cards',
+    'sourcesCount.zero': 'no sources',
+    'sourcesCount.one': '{n} source',
+    'sourcesCount.two': '{n} sources',
+    'sourcesCount.few': '{n} sources',
+    'sourcesCount.many': '{n} sources',
+    'minutesCount.zero': 'no minutes',
+    'minutesCount.one': '1 minute',
+    'minutesCount.two': '{n} minutes',
+    'minutesCount.few': '{n} minutes',
+    'minutesCount.many': '{n} minutes',
+    'lessonsToday.zero': 'no lessons',
+    'lessonsToday.one': '1 lesson',
+    'lessonsToday.two': '{n} lessons',
+    'lessonsToday.few': '{n} lessons',
+    'lessonsToday.many': '{n} lessons',
+    'studentsSeated.zero': 'nobody seated',
+    'studentsSeated.one': '1 student',
+    'studentsSeated.two': '2 students',
+    'studentsSeated.few': '{n} students',
+    'studentsSeated.many': '{n} students',
+    'everyDays.two': 'a session every 2 days',
+    'everyDays.few': 'a session every {n} days',
+    'everyDays.many': 'a session every {n} days',
+    'registerMissing.zero': "Start today's register",
+    'registerMissing.one': "Start today's register (1 not on it)",
+    'registerMissing.two': "Start today's register ({n} not on it)",
+    'registerMissing.few': "Start today's register ({n} not on it)",
+    'registerMissing.many': "Start today's register ({n} not on it)",
+    'nearestSession': '{topics} · {days} to the nearest session',
+    'hoursDays': '{h} h · {days}',
     'tasksDone': '{done} of {total}',
     'markAll': 'Mark all done',
     'resetProgress': 'Clear progress',
@@ -306,6 +374,61 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.two': 'عنصران',
     'itemsCount.few': '{n} عناصر',
     'itemsCount.many': '{n} عنصراً',
+    'daysUntil.zero': 'لا أيام',
+    'daysUntil.one': 'يوم واحد',
+    'daysUntil.two': 'يومان',
+    'daysUntil.few': '{n} أيام',
+    'daysUntil.many': '{n} يوماً',
+    'topicsLeft.zero': 'لا مواضيع متبقية',
+    'topicsLeft.one': 'موضوع واحد متبقٍ',
+    'topicsLeft.two': 'موضوعان متبقيان',
+    'topicsLeft.few': '{n} مواضيع متبقية',
+    'topicsLeft.many': '{n} موضوعاً متبقياً',
+    'topicsCount.zero': 'لا مواضيع',
+    'topicsCount.one': 'موضوع واحد',
+    'topicsCount.two': 'موضوعان',
+    'topicsCount.few': '{n} مواضيع',
+    'topicsCount.many': '{n} موضوعاً',
+    'sessionsPerDay.zero': 'لا جلسات في اليوم',
+    'sessionsPerDay.one': 'جلسة واحدة/يوم',
+    'sessionsPerDay.two': 'جلستان/يوم',
+    'sessionsPerDay.few': '{n} جلسات/يوم',
+    'sessionsPerDay.many': '{n} جلسة/يوم',
+    'cardsCount.zero': 'لا بطاقات',
+    'cardsCount.one': 'بطاقة واحدة',
+    'cardsCount.two': 'بطاقتان',
+    'cardsCount.few': '{n} بطاقات',
+    'cardsCount.many': '{n} بطاقة',
+    'sourcesCount.zero': 'لا مصادر',
+    'sourcesCount.one': 'مصدر واحد',
+    'sourcesCount.two': 'مصدران',
+    'sourcesCount.few': '{n} مصادر',
+    'sourcesCount.many': '{n} مصدراً',
+    'minutesCount.zero': 'لا دقائق',
+    'minutesCount.one': 'دقيقة واحدة',
+    'minutesCount.two': 'دقيقتان',
+    'minutesCount.few': '{n} دقائق',
+    'minutesCount.many': '{n} دقيقة',
+    'lessonsToday.zero': 'لا دروس',
+    'lessonsToday.one': 'درس واحد',
+    'lessonsToday.two': 'درسان',
+    'lessonsToday.few': '{n} دروس',
+    'lessonsToday.many': '{n} درساً',
+    'studentsSeated.zero': 'لا أحد',
+    'studentsSeated.one': 'طالب واحد',
+    'studentsSeated.two': 'طالبان',
+    'studentsSeated.few': '{n} طلاب',
+    'studentsSeated.many': '{n} طالباً',
+    'everyDays.two': 'جلسة كل يومين',
+    'everyDays.few': 'جلسة كل {n} أيام',
+    'everyDays.many': 'جلسة كل {n} يوماً',
+    'registerMissing.zero': 'ابدأ سجل اليوم',
+    'registerMissing.one': 'ابدأ سجل اليوم (غائب واحد عن السجل)',
+    'registerMissing.two': 'ابدأ سجل اليوم (غائبان عن السجل)',
+    'registerMissing.few': 'ابدأ سجل اليوم ({n} غائبين عن السجل)',
+    'registerMissing.many': 'ابدأ سجل اليوم ({n} غائباً عن السجل)',
+    'nearestSession': '{topics} · {days} حتى أقرب جلسة',
+    'hoursDays': '{h} ساعة · {days}',
     'tasksDone': '{done} من {total}',
     'markAll': 'تحديد الكل',
     'resetProgress': 'مسح التقدم',

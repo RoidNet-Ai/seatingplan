@@ -216,8 +216,8 @@ class SeatingPage extends StatelessWidget {
             lines: [
               for (var row = 1; row <= rows; row++)
                 arabic
-                    ? 'الصف $row: ${_arSeated(students.where((r) => _int(r['row']) == row).length)}'
-                    : 'Row $row: ${students.where((r) => _int(r['row']) == row).length} seated',
+                    ? 'الصف $row: ${c.strings.tn('studentsSeated', students.where((r) => _int(r['row']) == row).length)}'
+                    : 'Row $row: ${c.strings.tn('studentsSeated', students.where((r) => _int(r['row']) == row).length)}',
             ],
           ),
           const SizedBox(height: 10),
@@ -474,15 +474,6 @@ class _Section extends StatelessWidget {
   }
 }
 
-/// Seated counts in the Arabic a register uses: two take the dual, three to ten
-/// the plural, and above that the counted singular.
-String _arSeated(int n) {
-  if (n == 0) return 'لا أحد';
-  if (n == 1) return 'طالب واحد';
-  if (n == 2) return 'طالبان';
-  if (n <= 10) return '$n طلاب';
-  return '$n طالباً';
-}
 
 /// One child, one name: the roster is the only list of children the app has,
 /// and this is where a teacher adds to it. The register and the marking grid

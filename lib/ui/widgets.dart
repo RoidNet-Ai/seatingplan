@@ -442,12 +442,10 @@ class TodayLine extends StatelessWidget {
         }
       }
     }
-    final lessons = arabic
-        ? '${todays.length} ${todays.length == 1 ? 'درس' : 'دروس'}'
-        : '${todays.length} ${todays.length == 1 ? 'lesson' : 'lessons'}';
+    final lessons = c.strings.tn('lessonsToday', todays.length);
     final span = minutes == 0
         ? ''
-        : (arabic ? ' · $minutes دقيقة' : ' · $minutes minutes');
+        : ' · ${c.strings.tn('minutesCount', minutes.round())}';
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

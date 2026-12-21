@@ -216,7 +216,7 @@ Future<File?> buildSeatCards(AppController c, String storeId, {Directory? into})
                 pw.SizedBox(height: 2),
               ],
               pw.Text(
-                arabic ? '${rows.length} بطاقة' : '${rows.length} cards',
+                c.strings.tn('cardsCount', rows.length),
                 style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
               ),
               pw.SizedBox(height: 10),
