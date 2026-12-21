@@ -2,6 +2,11 @@
 > Teacher Kit: Plan, Seat, Mark (`com.roidnet.attendance`,
 > https://github.com/RoidNet-Ai/attendance), which landed on 2026-12-19.
 > The repo is kept as the record of the work, not as an app to build.
+>
+> The release build and the Codemagic configuration are disabled by extension
+> (`.github/workflows/android_release.yml.disabled`, `codemagic.yaml.disabled`),
+> so this repo cannot produce a listing.
+
 
 # Seating Plan: Classroom
 
