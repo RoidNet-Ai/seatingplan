@@ -13,6 +13,8 @@ import 'package:seatingplan/ui/settings_page.dart';
 import 'package:seatingplan/ui/tools_page.dart';
 import 'package:seatingplan/ui/record_editor.dart';
 
+import 'package:seatingplan/ui/signature.dart';
+
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
     ..addFont(rootBundle.load('assets/fonts/noto/NotoSans-Regular.ttf'))
@@ -163,6 +165,11 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
 }
 
 void main() {
+  // Pin the clock: the frames show this week's strip and a relative counter,
+  // so an unpinned clock re-cuts the golden every week.
+  setUp(() => appNow = () => DateTime(2026, 12, 15, 9));
+  tearDown(() => appNow = DateTime.now);
+
   setUpAll(() async {
     await _loadFonts();
   });

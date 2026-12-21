@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:seatingplan/app.dart';
+import 'package:seatingplan/ui/signature.dart';
 import 'package:seatingplan/core/theme.dart';
 import 'package:seatingplan/data/store.dart';
 import 'package:seatingplan/ui/settings_page.dart';
@@ -163,6 +164,9 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
 }
 
 void main() {
+  setUp(() => appNow = () => DateTime(2026, 12, 15, 9));
+  tearDown(() => appNow = DateTime.now);
+
   setUpAll(() async {
     await _loadFonts();
   });
