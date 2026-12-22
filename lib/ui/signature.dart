@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import 'figures.dart';
@@ -1729,9 +1730,7 @@ class _RoomGrid extends StatelessWidget {
       trailing: Text(
         warnings == 0
             ? (arabic ? 'لا تحذيرات' : 'No warnings')
-            : (arabic
-                  ? '$warnings تحذير'
-                  : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}'),
+            : countedNoun(arabic, 'warningsCount', warnings),
         style: TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 12,
@@ -1804,13 +1803,9 @@ class _RoomGrid extends StatelessWidget {
                       : 'Every keep-apart pair is apart, and everyone who needs the front is in the first two rows.')
                 : [
                     if (pairCount > 0)
-                      arabic
-                          ? '$pairCount في زوج تفريق متجاور'
-                          : '$pairCount in a keep-apart pair, seated together',
+                      countedNoun(arabic, 'pairsSeated', pairCount),
                     if (frontCount > 0)
-                      arabic
-                          ? '$frontCount يحتاج المقدمة في صف متأخر'
-                          : '$frontCount who need the front, seated past row two',
+                      countedNoun(arabic, 'frontNeeds', frontCount),
                     arabic
                         ? 'افتح الفصل لتعديل المقعد.'
                         : 'Open Classes to move a seat.',
