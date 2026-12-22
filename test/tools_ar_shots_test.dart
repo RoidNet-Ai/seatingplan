@@ -12,6 +12,7 @@ import 'package:seatingplan/data/store.dart';
 import 'package:seatingplan/ui/settings_page.dart';
 import 'package:seatingplan/ui/tools_page.dart';
 import 'package:seatingplan/ui/record_editor.dart';
+import 'package:seatingplan/core/clock.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -163,6 +164,10 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
 }
 
 void main() {
+  // The frame is drawn on the pinned day, not on the day the capture ran.
+  setUp(() => Clock.debugPinNow(DateTime.utc(2026, 12, 17, 12)));
+  tearDown(() => Clock.debugPinNow(null));
+
   setUpAll(() async {
     await _loadFonts();
   });

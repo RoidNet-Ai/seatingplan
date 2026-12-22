@@ -14,5 +14,14 @@ class Clock {
   /// 2026-12-17 12:00 UTC, the Thursday of the week the example records are dated in.
   static final DateTime _pinned = DateTime.utc(2026, 12, 17, 12);
 
-  static DateTime now() => captureMode ? _pinned : DateTime.now();
+  /// A pin the tests can set without a compile-time define, so a capture run
+  /// draws the pinned day whether or not it was started with CAPTURE_MODE.
+  static DateTime? _debugPinned;
+
+  static void debugPinNow(DateTime? fixed) {
+    _debugPinned = fixed;
+  }
+
+  static DateTime now() =>
+      _debugPinned ?? (captureMode ? _pinned : DateTime.now());
 }
