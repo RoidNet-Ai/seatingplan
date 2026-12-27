@@ -1,0 +1,87 @@
+name: Android release
+
+# Calls the shared release workflow instead of carrying a copy of it.
+#
+# This repo had no release workflow at all until 27 December 2026. gate-37 asks
+# whether a workflow that ships a release writes android/key.properties above
+# the build that uses it; it found no workflow to judge, and it refuses to
+# report a pass over nothing, so it failed rather than going quiet. That was the
+# right answer: a repo with no release path has no release.
+#
+# The shared lane writes android/key.properties from the keystore secrets before
+# it builds, which is the shape gate-37 accepts. The job before it refuses the
+# dispatch when those secrets are absent, so a release here cannot quietly build
+# something signed with the debug certificate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code (e.g. 1)'
+        required: true
+        default: '1'
+      build_type:
+        description: 'Target build format'
+        required: true
+        default: 'aab'
+        type: choice
+        options:
+          - aab
+          - apk
+          - both
+      send_telegram:
+        description: 'Send the APK to Telegram'
+        required: false
+        default: false
+        type: boolean
+      notify_on_failure:
+        description: 'Message the operator when this run fails'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  # A release with no key must fail here, at the key, rather than build something
+  # signed with the wrong certificate: a build that quietly succeeds with the
+  # wrong thing is worse than one that refuses.
+  signing-key:
+    name: The signing key exists
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse a release with no signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+        run: |
+          set -eu
+          missing=""
+          for name in KEYSTORE_BASE64 KEYSTORE_STORE_PASSWORD KEYSTORE_KEY_PASSWORD KEYSTORE_KEY_ALIAS; do
+            eval "value=\${$name}"
+            if [ -z "$value" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::no signing key: this repo has none of$missing set as secrets, so a release dispatched here would fail at the keystore or be signed with the debug certificate. Add the secrets before dispatching a release."
+            exit 1
+          fi
+          echo "all four keystore secrets are present"
+
+  release:
+    needs: signing-key
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-android-release.yml@main
+    with:
+      version_name: ${{ inputs.version_name }}
+      version_code: ${{ inputs.version_code }}
+      build_type: ${{ inputs.build_type }}
+      send_telegram: ${{ inputs.send_telegram }}
+      notify_on_failure: ${{ inputs.notify_on_failure }}
+    secrets: inherit
